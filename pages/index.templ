@@ -1,0 +1,30 @@
+package pages
+
+import "templ-test/layout"
+import "templ-test/shared/select"
+
+templ Index() {
+	@layout.Layout() {
+		<div class="max-w-md">
+			@components.Select(components.SelectProps{
+				ID: "my-select",
+				Trigger: components.TriggerProps{
+					Attributes: templ.Attributes{
+						"hx-trigger": "load 2s",
+						"hx-target":  "#my-select-content",
+						"hx-swap":    "innerHTML",
+						"hx-get":     "/combo/customers",
+					},
+				},
+				Options: []components.SelectBoxOption{},
+				Content: components.ContentProps{
+					NoSearch:          false,
+					SearchPlaceholder: "Cliente",
+					Attributes: templ.Attributes{
+						"id": "my-select-content",
+					},
+				},
+			})
+		</div>
+	}
+}
